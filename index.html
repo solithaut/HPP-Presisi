@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Solithaut HPP Presisi — Kalkulator HPP & Harga Jual</title>
+<meta name="description" content="Hitung HPP per unit, harga jual, margin, komisi platform, dan titik impas. Gratis dari Solithaut.">
+<meta name="theme-color" content="#FFFFFF" id="tc"><script>try{document.documentElement.dataset.theme=localStorage.getItem("hpp_tema")==="dark"?"dark":"light"}catch(e){}</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://solithaut.github.io/HPP-UMKM/">
+<meta property="og:type" content="website"><meta property="og:title" content="Solithaut HPP Presisi"><meta property="og:description" content="Hitung HPP per unit, harga jual, margin, komisi platform, dan titik impas. Gratis."><meta property="og:url" content="https://solithaut.github.io/HPP-UMKM/"><meta property="og:image" content="https://solithaut.github.io/HPP-UMKM/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://solithaut.github.io/HPP-UMKM/og-image.png">
+<style>
+@font-face{font-family:"Outfit";src:url(outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--bg:#FFF;--panel:#FFF;--ink:#000;--sub:#4D4D4D;--line:#BDBDBD;--inv:#000;--invt:#FFF;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme=dark]{color-scheme:dark;--bg:#000;--panel:#1A1A1A;--ink:#FFF;--sub:#BDBDBD;--line:rgba(189,189,189,.28);--inv:#FFF;--invt:#000}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Outfit","Avenir Next","Century Gothic",Futura,system-ui,sans-serif;letter-spacing:.01em}
+.wrap{max-width:680px;margin:0 auto;padding:32px 18px 64px}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:28px}
+.tg{margin-left:auto;display:grid;place-items:center;width:44px;height:44px;padding:0;color:var(--ink);border:1px solid var(--line);background:transparent;cursor:pointer}.tg:hover{border-color:var(--sub)}
+.brand .tg svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+:root[data-theme=light] .sun{display:none}:root:not([data-theme=light]) .moon{display:none}
+.brand svg{width:22px;height:28px;color:var(--ink)}.brand b{font-weight:500;letter-spacing:.5em;font-size:.8rem;color:var(--sub)}
+h1{font-size:2rem;font-weight:300;letter-spacing:.12em;line-height:1.15;margin:0 0 8px}
+.lead{color:var(--sub);margin:0 0 30px;max-width:46ch}
+section{background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:20px 18px;margin-bottom:14px}
+h2{font-size:1.1rem;font-weight:400;letter-spacing:.06em;margin:0 0 4px}
+.hint{color:var(--sub);font-size:.86rem;margin:0 0 14px}
+label{display:block;font-size:.86rem;color:var(--sub);margin-bottom:4px}
+input{font:inherit;letter-spacing:.02em;width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink)}
+input:focus-visible,button:focus-visible,.chip:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.f{margin-bottom:14px}.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.hd,.row{display:grid;grid-template-columns:2fr 1.1fr .8fr 1.2fr 28px;gap:6px;align-items:center}
+.hd{font-size:.78rem;color:var(--sub);margin-bottom:4px}.row{margin-bottom:6px}.row input{padding:9px 8px;min-width:0}
+.sub{text-align:right;font-variant-numeric:tabular-nums;font-size:.86rem;color:var(--sub)}
+button{font:inherit;letter-spacing:.04em;padding:10px 16px;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:2px;cursor:pointer}
+button.p{background:var(--inv);color:var(--invt)}button.x{border:0;padding:4px;color:var(--sub)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.chips{display:flex;gap:6px;margin-top:8px}
+.chip{padding:6px 14px;border:1px solid var(--line);cursor:pointer;font-size:.86rem;background:none;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--inv);color:var(--invt);border-color:var(--inv)}
+#out{background:var(--inv);color:var(--invt);border-color:var(--inv)}#out .hint,#out .lb{color:inherit;opacity:.75}
+.lb{font-size:.86rem}.big{font-size:2.3rem;font-weight:500;letter-spacing:.03em;font-variant-numeric:tabular-nums;line-height:1.15;margin:0 0 14px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid color-mix(in srgb,var(--invt) 25%,transparent);font-size:.92rem;font-variant-numeric:tabular-nums}
+.kv span:last-child{text-align:right;white-space:nowrap}.n{border-left:3px solid var(--invt);padding:6px 10px;margin:12px 0;font-size:.9rem}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:12px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:6px 2px;border-top:1px solid color-mix(in srgb,var(--invt) 25%,transparent)}th:first-child,td:first-child{text-align:left}th{font-weight:500}
+tr.s td{font-weight:600}
+.saved{display:flex;gap:8px;align-items:center;margin-top:8px}.saved b{flex:1;font-weight:500}
+footer{color:var(--sub);font-size:.82rem;margin-top:28px}footer a{color:var(--ink)}
+@media(max-width:480px){.g2{grid-template-columns:minmax(0,1fr);gap:0}.hd{display:none}.row{grid-template-columns:1fr 1fr 1.5fr 32px;margin-bottom:14px}.row .nm,.row .sub{grid-column:1/-1}.row .sub{text-align:left}}
+@media print{.noprint{display:none}:root{--bg:#FFF;--panel:#FFF;--ink:#000;--inv:#FFF;--invt:#000;--line:#BDBDBD}#out{border-color:#000}}
+.row input::placeholder{font-size:.8rem}
+</style>
+</head>
+<body>
+<noscript><p style="padding:18px">HPP Presisi membutuhkan JavaScript. Aktifkan JavaScript di browser kamu.</p></noscript>
+<div class="wrap">
+<div class="brand"><svg viewBox="0 0 32 40" aria-hidden="true"><path fill="currentColor" d="M2 0h28v40H2z"/><path d="M30 12H12a4 4 0 000 8h8a4 4 0 010 8H2" stroke="var(--bg)" stroke-width="3" fill="none"/></svg><b>SOLITHAUT</b><button id="tema" class="tg noprint" type="button" aria-label="Ganti tema" onclick="tema()"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg></button></div>
+<h1>HPP Presisi</h1>
+<p class="lead">Kalkulator HPP dan harga jual untuk usaha produksi. Hitung modal asli per produk, harga jual setelah komisi platform, margin, dan titik impas.</p>
+
+<section><h2>Bahan baku</h2><p class="hint">Isi hanya bahan yang terpakai dalam satu kali produksi.</p>
+<div class="hd"><span>Bahan</span><span>Jumlah</span><span>Satuan</span><span>Harga per satuan</span><span></span></div>
+<div id="bahan"></div><button class="x noprint" onclick="addB()">+ Tambah bahan</button></section>
+
+<section><h2>Biaya sekali produksi</h2><p class="hint">Isi biaya untuk satu kali produksi.</p>
+<div class="g2"><div class="f"><label for="tk">Upah tenaga kerja (Rp)</label><input id="tk" type="number" inputmode="decimal" step="any" min="0" value="0"></div>
+<div class="f"><label for="ov">Biaya lain (Rp)</label><input id="ov" type="number" inputmode="decimal" step="any" min="0" value="0"></div></div>
+<p class="hint" style="margin:0">Biaya lain: kemasan, gas, listrik produksi, ongkos bahan.</p></section>
+
+<section><h2>Hasil produksi</h2>
+<div class="g2"><div class="f"><label for="ut">Total produk jadi</label><input id="ut" type="number" inputmode="decimal" step="any" min="0" value="0"></div>
+<div class="f"><label for="ug">Produk gagal atau rusak</label><input id="ug" type="number" inputmode="decimal" step="any" min="0" value="0"></div></div></section>
+
+<section><h2>Biaya tetap bulanan</h2><p class="hint">Sewa, listrik tempat usaha, penyusutan alat, gaji tetap. Kosongkan jika belum ingin dihitung.</p>
+<div class="g2"><div class="f"><label for="tt">Total biaya tetap per bulan (Rp)</label><input id="tt" type="number" inputmode="decimal" step="any" min="0" value="0"></div>
+<div class="f"><label for="pb">Target produk terjual per bulan</label><input id="pb" type="number" inputmode="decimal" step="any" min="0" value="0"></div></div></section>
+
+<section><h2>Harga dan margin</h2>
+<div class="g2"><div class="f"><label for="mg">Target untung di atas modal (%)</label><input id="mg" type="number" inputmode="decimal" step="any" min="0" value="30">
+<div class="chips" id="chips"></div></div>
+<div class="f"><label for="fe">Komisi platform (%)</label><input id="fe" type="number" inputmode="decimal" step="any" min="0" value="0"><p class="hint" style="margin:4px 0 0">Marketplace atau aplikasi pesan-antar. Isi 0 jika jual langsung.</p></div></div>
+<div class="f"><label for="hn">Harga jual kamu saat ini (Rp), opsional</label><input id="hn" type="number" inputmode="decimal" step="any" min="0" value="0"></div></section>
+
+<section id="out" aria-live="polite"><div id="res"></div></section>
+
+<section class="noprint"><h2>Simpan dan bagikan</h2><div class="f"><label for="pn">Nama produk</label><input id="pn" type="text" placeholder="Contoh: Keripik singkong 100 g"></div>
+<div class="bar"><button class="p" onclick="save()">Simpan produk</button><button onclick="copyS()" id="cp">Salin ringkasan</button><button onclick="window.print()">Cetak atau simpan PDF</button><button onclick="demo()">Lihat contoh</button><button onclick="resetAll()">Reset</button></div>
+<div id="list"></div></section>
+
+<footer>Solithaut · Intelligence for Humanity · <a href="https://solithaut.com">solithaut.com</a><span id="fb"></span><br>HPP Presisi v3.6. Gratis. Bisa dipasang ke layar utama dan dipakai tanpa internet. Hasil adalah alat bantu hitung berdasarkan data yang kamu isi, bukan saran keuangan. Data tersimpan hanya di browser ini.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id),FEEDBACK_URL='',KEY='hpp_produk',F=['tk','ov','ut','ug','tt','pb','mg','fe','hn'],Q=[20,30,40,50];
+let last='';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rp=n=>isFinite(n)?'Rp '+Math.round(n).toLocaleString('id-ID'):'—';
+const v=e=>{const x=parseFloat(typeof e==='string'?$(e).value:e.value);return isNaN(x)||x<0?0:x};
+const up=n=>Math.ceil(n/100)*100;
+function addB(n='',j='',s='',h=''){const d=document.createElement('div');d.className='row';
+d.innerHTML=`<input class="nm" type="text" placeholder="Nama bahan" aria-label="Nama bahan" value="${esc(n)}"><input type="number" inputmode="decimal" step="any" min="0" placeholder="Jml" aria-label="Jumlah" value="${j}"><input type="text" placeholder="Satuan" aria-label="Satuan" value="${esc(s)}"><input type="number" inputmode="decimal" step="any" min="0" placeholder="Harga" aria-label="Harga per satuan" value="${h}"><button class="x noprint" aria-label="Hapus bahan">✕</button><span class="sub">Rp 0</span>`;
+d.querySelector('button').onclick=()=>{d.remove();calc()};$('bahan').appendChild(d);calc()}
+function calc(){
+let bahan=0;document.querySelectorAll('#bahan .row').forEach(r=>{const i=r.querySelectorAll('input'),s=v(i[1])*v(i[3]);r.querySelector('.sub').textContent=rp(s);bahan+=s});
+const batch=bahan+v('tk')+v('ov'),ut=v('ut'),ug=Math.min(v('ug'),ut),ly=ut-ug,m=v('mg'),fee=Math.min(v('fe'),90)/100,tt=v('tt'),pb=v('pb'),hn=v('hn');
+$('chips').innerHTML=Q.map(q=>`<button class="chip" aria-pressed="${q===m}" onclick="$('mg').value=${q};calc()">${q}%</button>`).join('');
+const R=$('res');
+if(ly<=0){R.innerHTML=`<h2>Hasil</h2><div class="n"><b>Data belum lengkap.</b> Isi total produk jadi (harus lebih banyak dari produk gagal) agar HPP per produk bisa dihitung.</div><div class="kv"><span>Modal sekali produksi</span><span>${rp(batch)}</span></div>`;last='';return}
+const lang=batch/ly,tetapU=tt>0&&pb>0?tt/pb:0,hpp=lang+tetapU,net=p=>p*(1-fee)-hpp,saran=up(hpp*(1+m/100)/(1-fee)),minP=up(hpp/(1-fee));
+const bep=p=>{const c=p*(1-fee)-lang;return tt>0&&c>0?Math.ceil(tt/c):0};
+let now='',w='';
+if(ug>0&&ug/ut>.15)w+=`<div class="n"><b>Produk gagal ${Math.round(ug/ut*100)}%.</b> Angka ini menaikkan modal per produk. Periksa proses produksi.</div>`;
+if(tt>0&&!pb)w+=`<div class="n"><b>Biaya tetap belum dibagi.</b> Isi target produk terjual per bulan agar masuk ke HPP.</div>`;
+if(hn>0){const l=net(hn),mr=l/hn*100;now=`<div class="kv"><span>Harga kamu saat ini</span><span>${rp(hn)}</span></div><div class="kv"><span>Untung bersih di harga ini</span><span>${rp(l)}</span></div><div class="kv"><span>Margin dari harga jual</span><span>${mr.toFixed(1)}%</span></div>`+(l<0?`<div class="n"><b>Harga kamu di bawah modal.</b> Setiap produk terjual merugi ${rp(-l)}. Harga minimum aman: ${rp(minP)}.</div>`:mr<10?`<div class="n"><b>Margin tipis.</b> Di bawah 10% rawan habis oleh biaya tak terduga.</div>`:'')+(bep(hn)?`<div class="kv"><span>Titik impas di harga ini</span><span>${bep(hn)} produk/bulan</span></div>`:'')}
+const nm=$('pn').value.trim();
+R.innerHTML=`<h2>Hasil${nm?' · '+esc(nm):''}</h2><p class="lb" style="margin:8px 0 2px">HPP per produk</p><p class="big">${rp(hpp)}</p><p class="lb" style="margin:0 0 2px">Harga jual yang disarankan</p><p class="big">${rp(saran)}</p>${w}
+<div class="kv"><span>Untung bersih per produk</span><span>${rp(net(saran))}</span></div><div class="kv"><span>Margin dari harga jual</span><span>${(net(saran)/saran*100).toFixed(1)}%</span></div><div class="kv"><span>Harga minimum (titik rugi)</span><span>${rp(minP)}</span></div>
+${bep(saran)?`<div class="kv"><span>Titik impas di harga saran</span><span>${bep(saran)} produk/bulan</span></div>`:''}${now}
+<div class="kv"><span>HPP langsung per produk</span><span>${rp(lang)}</span></div><div class="kv"><span>Biaya tetap per produk</span><span>${rp(tetapU)}</span></div><div class="kv"><span>Modal sekali produksi (${ly} produk layak jual)</span><span>${rp(batch)}</span></div>
+<table><tr><th>Target untung</th><th>Harga jual</th><th>Untung bersih</th></tr>${Q.map(q=>{const p=up(hpp*(1+q/100)/(1-fee));return`<tr class="${q===m?'s':''}"><td>${q}%</td><td>${rp(p)}</td><td>${rp(net(p))}</td></tr>`}).join('')}</table>`;
+last=`Solithaut HPP Presisi${nm?' · '+nm:''}\nHPP per produk: ${rp(hpp)}\nHarga jual disarankan: ${rp(saran)} (target untung ${m}%${fee?', komisi '+fee*100+'%':''})\nUntung bersih per produk: ${rp(net(saran))}\nHarga minimum: ${rp(minP)}${hn>0?'\nHarga saat ini '+rp(hn)+': untung bersih '+rp(net(hn)):''}\nsolithaut.com`}
+function copyS(){if(!last)return;const b=$('cp');(navigator.clipboard?navigator.clipboard.writeText(last):Promise.reject()).then(()=>{b.textContent='Tersalin'},()=>{prompt('Salin ringkasan ini:',last)});setTimeout(()=>b.textContent='Salin ringkasan',1800)}
+const st=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}};
+const put=o=>{try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){alert('Browser tidak bisa menyimpan. Gunakan Salin ringkasan sebagai cadangan.')}};
+function save(){const n=$('pn').value.trim();if(!n){alert('Isi nama produk dulu.');$('pn').focus();return}const o=st();o[n]={b:[...document.querySelectorAll('#bahan .row')].map(r=>[...r.querySelectorAll('input')].map(i=>i.value)),f:F.map(i=>$(i).value)};put(o);list()}
+function load(n){const s=st()[n];if(!s)return;$('bahan').innerHTML='';(s.b.length?s.b:[['','','','']]).forEach(b=>addB(...b));F.forEach((i,k)=>$(i).value=s.f[k]);$('pn').value=n;calc()}
+function del(n){const o=st();delete o[n];put(o);list()}
+function list(){const k=Object.keys(st());$('list').innerHTML=k.length?k.map(n=>`<div class="saved"><b>${esc(n)}</b><button data-n="${esc(n)}" onclick="load(this.dataset.n)">Buka</button><button data-n="${esc(n)}" onclick="del(this.dataset.n)">Hapus</button></div>`).join(''):'<p class="hint" style="margin:10px 0 0">Belum ada produk tersimpan.</p>'}
+function setAll(b,f,n){$('bahan').innerHTML='';b.forEach(x=>addB(...x));F.forEach((i,k)=>$(i).value=f[k]);$('pn').value=n;calc()}
+function demo(){setAll([['Singkong segar',20,'kg',4000],['Minyak goreng',5,'liter',16000],['Bumbu dan perasa',1,'paket',25000],['Plastik kemasan',100,'pcs',300]],[100000,40000,100,5,1500000,400,30,10,0],'Keripik singkong (contoh)')}
+function resetAll(){setAll([['','','','']],[0,0,0,0,0,0,30,0,0],'')}
+if(FEEDBACK_URL)$('fb').innerHTML=` · <a href="${esc(FEEDBACK_URL)}">Kirim masukan</a>`;
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));
+function syncT(){const l=document.documentElement.dataset.theme==='light',b=$('tema');b.setAttribute('aria-label',l?'Ganti ke tema gelap':'Ganti ke tema terang');b.title=l?'Tema gelap':'Tema terang';$('tc').content=l?'#FFFFFF':'#000000'}
+function tema(){const l=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=l;try{localStorage.setItem('hpp_tema',l)}catch(e){}syncT()}
+syncT();
+addB();list();
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
